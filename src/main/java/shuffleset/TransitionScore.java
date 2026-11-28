@@ -22,6 +22,12 @@ public class TransitionScore {
         return (int) Math.round(Math.max(0, score));
     }
 
+    // true when the BPMs only line up at x2 or /2 (e.g. 128 and 64), not straight across
+    public static boolean isHalfOrDoubleTime(Track a, Track b) {
+        double directGap = Math.abs(b.getBpm() - a.getBpm()) / (double) a.getBpm() * 100;
+        return directGap >= MAX_BPM_PERCENT && bpmScore(a, b) > 0;
+    }
+
     public static int energyScore(Track a, Track b) {
         int energyA = a.getEnergy();
         int energyB = b.getEnergy();
