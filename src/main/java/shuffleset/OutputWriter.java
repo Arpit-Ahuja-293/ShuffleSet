@@ -62,7 +62,18 @@ public class OutputWriter {
             if (!anyWeak) {
                 out.println("No weak transitions");
             }
-
+            out.println();
+            out.println("Fade Plan");
+            if(transitions < 1) {
+                out.println("No transitions");
+            } else {
+                for (int i = 0; i < transitions; ++i) {
+                    Track a = tracks.get(i);
+                    Track b = tracks.get(i + 1);
+                    //int score = TransitionScore.score(a, b);
+                    out.println((i + 1) + " -> " + (i + 2) + ": "  + FadeInstructions.fadeToString(a, b));
+                }
+            }
             if (out.checkError()) {
                 throw new IOException("Failed writing to " + outputPath);
             }

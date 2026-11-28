@@ -1,11 +1,12 @@
 package shuffleset;
 
 public class FadeInstructions {
-    private static final int LOW_BPM_SCORE = 50;
+    private static final int LOW_BPM_SCORE = 25;
 
     public static int barFade(Track a, Track b) {
         int keyScore = CamelotKey.score(a, b);
         if(keyScore == 0) return 0;
+        if(TransitionScore.bpmScore(a, b) < LOW_BPM_SCORE) return 0;
         int overall = TransitionScore.score(a, b);
         if(overall >= 80 && keyScore != 50) return 32;
         else if(overall >= 60) return 16;

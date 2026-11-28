@@ -63,6 +63,7 @@ These are the features from the "Do" quadrant of my Eisenhower Matrix (`docs/Eis
     - each transition with its score and a mixing tip
     - a summary: total score, before vs. after, average per transition, most used key and artist, average BPM and energy, and set length
     - weak spots: transitions scoring below 50
+    - a fade plan for each transition: blend length in bars (or a quick cut), an EQ tip, and an effect tip
 
 Rows with bad values (missing BPM, invalid key, energy out of range, duplicates) are skipped with a warning.
 
@@ -82,7 +83,7 @@ These are the features from the "Schedule" quadrant of my Eisenhower Matrix.
 - [ ] Suggesting songs that the DJ could add
 - [ ] Use voice commands to remix whenever and show the txt, as well as what song to play next
 - [ ] Adding a search feature where the DJ can add songs to the CSV by putting the name of the song in and instantly re-optimizing the set list
-- [ ] Detailed fade instructions (timing in bars, EQ, effects)
+- [x] Detailed fade instructions (timing in bars, EQ, effects)
 
 ## Author
 

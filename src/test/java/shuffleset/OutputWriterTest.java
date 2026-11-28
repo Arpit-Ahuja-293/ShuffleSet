@@ -204,6 +204,54 @@ public class OutputWriterTest {
         assertTrue(writeAndRead(tracks).contains("Set length: 1:02:05 (average song 1:02:05) - 1 track(s) missing length"));
     }
 
+    @Test
+    void fadePlanBlendTest() throws IOException {
+        ArrayList<Track> tracks = new ArrayList<>();
+        tracks.add(new Track("u1", "First", "A", 128, "8A", 70));
+        tracks.add(new Track("u2", "Second", "B", 128, "9A", 70));
+        ArrayList<String> lines = writeAndRead(tracks);
+        int start = lines.indexOf("Fade Plan");
+        assertTrue(start >= 0, "missing Fade Plan heading");
+        assertEquals("1 -> 2: 32 bar blend | Swap the bass halfway through the blend | No effects needed", lines.get(start + 1));
+        assertEquals(start + 2, lines.size(), "expected exactly 1 fade line");
+    }
+
+    @Test
+    void fadePlanKeyClashTest() throws IOException {
+        ArrayList<Track> tracks = new ArrayList<>();
+        tracks.add(new Track("u1", "First", "A", 128, "8A", 70));
+        tracks.add(new Track("u2", "Second", "B", 90, "2B", 20));
+        ArrayList<String> lines = writeAndRead(tracks);
+        int start = lines.indexOf("Fade Plan");
+        assertTrue(start >= 0, "missing Fade Plan heading");
+        assertEquals("1 -> 2: Quick cut on a drum break | Cut the outgoing bass on the downbeat | "
+                + "Key clash - echo out the outgoing track (1/2 beat), drop the next track on the downbeat", lines.get(start + 1));
+    }
+
+    @Test
+    void fadePlanCoversEveryPair() throws IOException {
+        ArrayList<Track> tracks = new ArrayList<>();
+        tracks.add(new Track("u1", "First", "A", 128, "8A", 70));
+        tracks.add(new Track("u2", "Second", "B", 128, "9A", 70));
+        tracks.add(new Track("u3", "Third", "C", 90, "3B", 20));
+        ArrayList<String> lines = writeAndRead(tracks);
+        int start = lines.indexOf("Fade Plan");
+        assertTrue(lines.get(start + 1).startsWith("1 -> 2: "), "strong pair should get a fade plan");
+        assertTrue(lines.get(start + 2).startsWith("2 -> 3: "), "weak pair should get a fade plan");
+        assertEquals(start + 3, lines.size(), "expected exactly 2 fade lines");
+    }
+
+    @Test
+    void fadePlanSingleTrackTest() throws IOException {
+        ArrayList<Track> tracks = new ArrayList<>();
+        tracks.add(new Track("uri", "La Mouche", "Cassius", 131, "5A", 68));
+        ArrayList<String> lines = writeAndRead(tracks);
+        int start = lines.indexOf("Fade Plan");
+        assertTrue(start >= 0, "missing Fade Plan heading");
+        assertEquals("No transitions", lines.get(start + 1));
+        assertEquals(start + 2, lines.size(), "nothing else under Fade Plan");
+    }
+
     //helper method
     private ArrayList<String> writeAndRead(ArrayList<Track> tracks) throws IOException {
         Path out = tempDirectory.resolve("set.txt");

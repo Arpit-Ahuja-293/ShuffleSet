@@ -26,6 +26,25 @@ public class FadeInstructionsTest {
     }
 
     @Test
+    void bigTempoGapIsCutEvenWithGoodKey() {
+        // 132 -> 123 is about 7% apart: compatible keys and energy, but too far to beatmatch
+        Track a = track(132, "7A", 76);
+        Track b = track(123, "8A", 77);
+        assertTrue(TransitionScore.score(a, b) >= 40, "pair should score high enough to blend without the tempo check");
+        assertEquals(0, FadeInstructions.barFade(a, b));
+    }
+
+    @Test
+    void tempoGapAtCutoffStillBlends() {
+        assertTrue(FadeInstructions.barFade(track(100, "8A", 70), track(106, "8A", 70)) > 0);
+    }
+
+    @Test
+    void halfTimeIsNotTreatedAsTempoGap() {
+        assertTrue(FadeInstructions.barFade(track(128, "8A", 70), track(64, "8A", 70)) > 0);
+    }
+
+    @Test
     void energyChangeOf10IsBassSwap() {
         assertTrue(FadeInstructions.EQFade(track(128, "8A", 70), track(128, "8A", 80)).startsWith("Swap the bass"));
     }
@@ -46,11 +65,25 @@ public class FadeInstructionsTest {
     }
 
     @Test
-    void bpmScore49IsTempoGap() {
-        Track a = track(122, "8A", 70);
-        Track b = track(127, "8A", 70);
-        assertEquals(49, TransitionScore.bpmScore(a, b), "test pair should sit just under the cutoff");
+    void bpmScore24IsTempoGap() {
+        Track a = track(115, "8A", 70);
+        Track b = track(122, "8A", 70);
+        assertEquals(24, TransitionScore.bpmScore(a, b), "test pair should sit just under the cutoff");
         assertTrue(FadeInstructions.effectFade(a, b).startsWith("Big tempo gap"));
+    }
+
+    @Test
+    void bpmScore25IsNotTempoGap() {
+        Track a = track(100, "8A", 70);
+        Track b = track(106, "8A", 70);
+        assertEquals(25, TransitionScore.bpmScore(a, b), "test pair should sit exactly on the cutoff");
+        assertEquals("No effects needed", FadeInstructions.effectFade(a, b));
+    }
+
+    @Test
+    void smallBpmGapIsNotTempoGap() {
+        // 121 -> 126 is about 4% apart, normal beatmatching range
+        assertEquals("No effects needed", FadeInstructions.effectFade(track(121, "8A", 70), track(126, "8A", 70)));
     }
 
     @Test
