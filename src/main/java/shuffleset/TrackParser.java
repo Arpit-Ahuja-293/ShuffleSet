@@ -9,6 +9,7 @@ import java.util.*;
 public class TrackParser {
     private static final String[] requiredColumns = {
             "Track URI", "Track Name", "Artist Name(s)", "BPM", "Camelot", "Energy"};
+    private static final String durationColumn = "Track Duration (ms)";
 
     public static ArrayList<Track> parse(String filePath) throws IOException {
         ArrayList<Track> tracks = new ArrayList<>();
@@ -22,6 +23,7 @@ public class TrackParser {
                 }
             }
 
+            boolean hasDuration = csvParser.getHeaderMap().containsKey(durationColumn);
             HashSet<String> seenUris = new HashSet<>();
             for (CSVRecord record : csvParser) {
                 if (!record.isConsistent()) {
@@ -60,7 +62,15 @@ public class TrackParser {
                             + " \"" + name + "\" skipped - duplicate track");
                     continue;
                 }
-                tracks.add(new Track(uriValue, name, artist, bpm, camelotVal, energy));
+                // song length is only used for the summary, so a bad value doesn't skip the row
+                int duration = 0;
+                if (hasDuration) {
+                    Integer parsed = properParse(record.get(durationColumn).trim());
+                    if (parsed != null && parsed > 0) {
+                        duration = parsed;
+                    }
+                }
+                tracks.add(new Track(uriValue, name, artist, bpm, camelotVal, energy, duration));
             }
         }
         if (tracks.isEmpty()) {

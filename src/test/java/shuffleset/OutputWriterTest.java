@@ -102,7 +102,7 @@ public class OutputWriterTest {
         assertTrue(lines.contains("Total score: 0"));
         assertTrue(lines.contains("No weak transitions"));
         for (String line : lines) {
-            assertFalse(line.startsWith("Average"), "no average with zero transitions");
+            assertFalse(line.startsWith("Average per transition"), "no average with zero transitions");
         }
     }
 
@@ -151,6 +151,57 @@ public class OutputWriterTest {
         } finally {
             Files.deleteIfExists(out);
         }
+    }
+
+    @Test
+    void setStatsTest() throws IOException {
+        ArrayList<Track> tracks = new ArrayList<>();
+        tracks.add(new Track("u1", "First", "A", 120, "8A", 60, 240000));
+        tracks.add(new Track("u2", "Second", "B", 124, "9A", 70, 180000));
+        tracks.add(new Track("u3", "Third", "B", 128, "8A", 80, 300000));
+        ArrayList<String> lines = writeAndRead(tracks);
+        assertTrue(lines.contains("Most used key: 8A (2 tracks)"));
+        assertTrue(lines.contains("Most used artist: B (2 tracks)"));
+        assertTrue(lines.contains("Average BPM: 124.0 (range 120-128)"));
+        assertTrue(lines.contains("Average energy: 70.0 (range 60-80)"));
+        assertTrue(lines.contains("Set length: 12:00 (average song 4:00)"));
+    }
+
+    @Test
+    void statsTieGoesToFirstInSet() throws IOException {
+        ArrayList<Track> tracks = new ArrayList<>();
+        tracks.add(new Track("u1", "First", "Zed", 120, "11B", 60));
+        tracks.add(new Track("u2", "Second", "Amy", 120, "2A", 60));
+        tracks.add(new Track("u3", "Third", "Amy", 120, "2A", 60));
+        tracks.add(new Track("u4", "Fourth", "Zed", 120, "11B", 60));
+        ArrayList<String> lines = writeAndRead(tracks);
+        assertTrue(lines.contains("Most used key: 11B (2 tracks)"));
+        assertTrue(lines.contains("Most used artist: Zed (2 tracks)"));
+    }
+
+    @Test
+    void statsNoRepeats() throws IOException {
+        ArrayList<Track> tracks = new ArrayList<>();
+        tracks.add(new Track("u1", "First", "Zed", 120, "11B", 60));
+        tracks.add(new Track("u2", "Second", "Amy", 120, "2A", 60));
+        ArrayList<String> lines = writeAndRead(tracks);
+        assertTrue(lines.contains("Most used key: none repeated"));
+        assertTrue(lines.contains("Most used artist: none repeated"));
+    }
+
+    @Test
+    void setLengthUnknownTest() throws IOException {
+        ArrayList<Track> tracks = new ArrayList<>();
+        tracks.add(new Track("uri", "La Mouche", "Cassius", 131, "5A", 68));
+        assertTrue(writeAndRead(tracks).contains("Set length: unknown"));
+    }
+
+    @Test
+    void setLengthPartialAndHoursTest() throws IOException {
+        ArrayList<Track> tracks = new ArrayList<>();
+        tracks.add(new Track("u1", "Long", "A", 120, "8A", 60, 3_725_000));
+        tracks.add(new Track("u2", "NoLength", "B", 120, "8A", 60));
+        assertTrue(writeAndRead(tracks).contains("Set length: 1:02:05 (average song 1:02:05) - 1 track(s) missing length"));
     }
 
     //helper method

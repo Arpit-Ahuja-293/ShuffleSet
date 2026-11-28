@@ -128,6 +128,12 @@ public class TrackParserTest {
         assertNotEquals("Earth, Wind & Fire (duplicate)", boogie.getArtist());
     }
 
+    @Test
+    void durationParsed() throws IOException {
+        Track boogie = findName(TrackParser.parse(directory + "main.csv"), "Boogie Wonderland (with The Emotions)");
+        assertEquals(288408, boogie.getDurationMs());
+    }
+
     private Track findName(ArrayList<Track> tracks, String name) {
         for (Track track : tracks) {
             if (track.getName().equals(name)) {

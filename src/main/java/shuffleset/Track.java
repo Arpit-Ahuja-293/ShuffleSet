@@ -7,14 +7,20 @@ public class Track {
     private final int bpm;
     private final String camelot;
     private final int energy;
+    private final int durationMs;
 
     public Track(String uri, String name, String artist, int bpm, String camelot, int energy) {
+        this(uri, name, artist, bpm, camelot, energy, 0);
+    }
+
+    public Track(String uri, String name, String artist, int bpm, String camelot, int energy, int durationMs) {
         this.uri = uri;
         this.name = name;
         this.artist = artist;
         this.bpm = bpm;
         this.camelot = camelot;
         this.energy = energy;
+        this.durationMs = durationMs;
     }
 
     public int getCamelotNumber() {
@@ -49,6 +55,11 @@ public class Track {
 
     public int getEnergy() {
         return energy;
+    }
+
+    // 0 means the length is unknown
+    public int getDurationMs() {
+        return durationMs;
     }
 
     @Override

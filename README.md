@@ -16,6 +16,16 @@ I got into DJ'ing  and mixing music near the start of my senior year, and I thou
 
 ![System diagram](docs/System-Diagram.png)
 
+## MVP Scope
+
+These are the features from the "Do" quadrant of my Eisenhower Matrix (`docs/Eisenhower-Matrix.pdf`), all part of this MVP:
+
+- [x] Using the app through the terminal
+- [x] Using a pre-made CSV through a 3rd party service (Exportify + Tunebat) with BPM, key, and energy
+- [x] Returning a txt file of how the songs should be ordered (`output/<name>-setlist.txt`)
+- [x] A simple, rule-based transition tip for each pair, based only on data already computed (BPM, Camelot key, energy)
+- [x] Giving a summary of the set list: most used key, most used artist, average BPM and energy (with ranges), total set length and average song length, plus the transition score before vs. after
+
 ## Tech Stack
 
 - **Language:** Java
@@ -51,7 +61,7 @@ I got into DJ'ing  and mixing music near the start of my senior year, and I thou
 3. **Read the output.** The terminal shows the new order and the score before and after. The full set list is saved to `output/<name>-setlist.txt`. It has:
     - the ordered track table
     - each transition with its score and a mixing tip
-    - a summary of the total score, before vs. after, and the average
+    - a summary: total score, before vs. after, average per transition, most used key and artist, average BPM and energy, and set length
     - weak spots: transitions scoring below 50
 
 Rows with bad values (missing BPM, invalid key, energy out of range, duplicates) are skipped with a warning.
@@ -64,10 +74,9 @@ java -jar lib/junit-platform-console-standalone-1.14.4.jar execute \
   --scan-classpath
 ```
 
-## Roadmap
+## Future Plans (V2.0+)
 
-Features you haven't built yet but plan to (pull these from your
-"Schedule" quadrant in the Eisenhower Matrix).
+These are the features from the "Schedule" quadrant of my Eisenhower Matrix.
 
 - [ ] Cool GUI showing list getting reordered live
 - [ ] Suggesting songs that the DJ could add
