@@ -2,6 +2,10 @@
 
 A terminal based Java program that takes a CSV file of setlist data as input and optimizes the setlist for optimal song transitions.
 
+## Video Walkthrough
+
+Watch on YouTube: https://youtu.be/m8fh8uCQ00A
+
 ## The Problem
 
 I got into DJ'ing  and mixing music near the start of my senior year, and I thought blending tracks was just a skill gap because of my beginner status. Even though I rapidly improved, choosing the perfect order for my set list was still a struggle because I had to juggle BPM, key, and energy for every neighboring pair all at once. This struggle is the problem that I am trying to solve for myself and other fellow DJ's.
