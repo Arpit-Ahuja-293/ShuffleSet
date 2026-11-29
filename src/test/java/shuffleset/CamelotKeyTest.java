@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  *   JUnit tests for the CamelotKey class that check key scores
  *   and tips for every relationship on the wheel.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

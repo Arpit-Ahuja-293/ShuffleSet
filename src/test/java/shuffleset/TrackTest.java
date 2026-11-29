@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  *   JUnit tests for the Track class that check the Camelot
  *   number and letter split and toString.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

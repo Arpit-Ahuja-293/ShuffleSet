@@ -15,7 +15,7 @@ import java.util.*;
  *   artist names, camelot letters/numbers, and energy level. Each new
  *   URI is added to the hashset, and if it's a duplicate then it
  *   prints the appropriate warning and skips the row.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

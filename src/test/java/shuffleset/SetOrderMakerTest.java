@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *   is included only once, scores are never worse than the
  *   original order, handles empty csv's as well as single and
  *   identical tracks.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

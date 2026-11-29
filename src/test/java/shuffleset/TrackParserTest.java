@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *   missing columns or files.
  *   skipped invalid and duplicate rows, quoted commas,
  *   accented names and missing columns and/or files.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

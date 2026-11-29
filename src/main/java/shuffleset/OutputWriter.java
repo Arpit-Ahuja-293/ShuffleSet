@@ -21,7 +21,7 @@ import java.util.Map;
  *   convenience and turns milliseconds into h:mm:ss when the set is over an hour long.
  *   Fit helps keep the output txt clean by ensuring long names are cut to fit their column
  *   so that the table can stay lined up.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

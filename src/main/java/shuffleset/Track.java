@@ -8,7 +8,7 @@ package shuffleset;
  *   within csv's do not contain the duration, and this should not cause the
  *   program to fail. There are getters for all these fields and a toString
  *   that quickly summarizes the information about a track.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

@@ -4,7 +4,7 @@ package shuffleset;
  * CamelotKey class that finds how well two songs' musical keys mix using two public
  * methods. Score returns the mix score between the two, and the tip method uses this
  * score to return an appropriate tip for the DJ.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

@@ -12,7 +12,7 @@ import java.util.List;
 /**
  *   JUnit tests for the OutputWriter class that check each
  *   section of the set list txt file.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

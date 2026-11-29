@@ -9,7 +9,7 @@ package shuffleset;
  *   of energy difference, and score combines CamelotKey score, bpmScore,
  *   and energyScore to create a transition score that is used by
  *   SetOrderMaker to find the optimal order.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

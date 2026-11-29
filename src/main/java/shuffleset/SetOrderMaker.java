@@ -6,7 +6,7 @@ import java.util.ArrayList;
  *   This program is a SetOrderMaker class that helps
  *   reorder input ArrayLists of type Track to maximize
  *   total transition score.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

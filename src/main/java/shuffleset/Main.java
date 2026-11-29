@@ -12,7 +12,7 @@ import java.util.Scanner;
  *   display the new setlist and a little summary as well. It also shows
  *   a quick comparison of the original total transition scores versus the
  *   optimized transition scores.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

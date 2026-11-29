@@ -12,7 +12,7 @@ package shuffleset;
  *   effects that it returns based on the first rule that matches it. It also
  *   has a method called fadeToString that combines these three
  *   fade tips into one string for OutputWriter to print.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 

@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  *   JUnit tests for the TransitionScore class that check the
  *   BPM, energy and combined scores.
- *   @author Arpit Ahuja, CS180
+ *   @author Arpit Ahuja, CS193
  *   @version November 29, 2026
  **/
 
