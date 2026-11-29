@@ -33,6 +33,8 @@ These are the features from the "Do" quadrant of my Eisenhower Matrix (`docs/Eis
 
 ## Setup
 
+**Requires:** Java JDK 11 or newer (check with `java -version`). All libraries are already in `lib/`, so nothing else needs to be installed.
+
 1. Clone the repo:
    ```bash
    git clone https://github.com/Arpit-Ahuja-293/ShuffleSet.git

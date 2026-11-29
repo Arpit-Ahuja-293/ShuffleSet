@@ -21,7 +21,16 @@ public class Main {
         try {
             Scanner scanner = new Scanner(System.in);
             System.out.println("Enter filename: ");
-            String filename = scanner.nextLine();
+            // hasNextLine guards against Ctrl+D or piped empty input, which would crash nextLine
+            if (!scanner.hasNextLine()) {
+                System.err.println("Error: no filename entered");
+                System.exit(1);
+            }
+            String filename = scanner.nextLine().trim();
+            if (filename.isEmpty()) {
+                System.err.println("Error: no filename entered");
+                System.exit(1);
+            }
             ArrayList<Track> tracks = TrackParser.parse(filename);
             System.out.println("Loaded " + tracks.size() + " tracks.");
             ArrayList<Track> orderedTracks = SetOrderMaker.order(tracks);
