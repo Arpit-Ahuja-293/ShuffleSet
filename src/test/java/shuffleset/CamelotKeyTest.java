@@ -3,9 +3,17 @@ package shuffleset;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+
+/**
+ *   JUnit tests for the CamelotKey class that check key scores
+ *   and tips for every relationship on the wheel.
+ *   @author Arpit Ahuja, CS180
+ *   @version November 29, 2026
+ **/
+
 public class CamelotKeyTest {
     private final String clashTip = "Key clash - quick cut or mix on a drum break";
-    private final String diagnolTip = "Diagonal - short blend, transition quickly";
+    private final String diagonalTip = "Diagonal - short blend, transition quickly";
     private final String energyBoost = "Energy lift - use a shorter blend";
     private final String energyDrop = "Energy drop - use a shorter blend";
     private final String otherLetter = "Mood shift minor to major - blend on a quiet section";
@@ -74,7 +82,7 @@ public class CamelotKeyTest {
         Track a = new Track("u1", "First", "Artist", 120, "8A", 50);
         Track b = new Track("u2", "Second", "Artist", 120, "9B", 50);
         assertEquals(30, CamelotKey.score(a, b));
-        assertEquals(diagnolTip, CamelotKey.tip(a, b));
+        assertEquals(diagonalTip, CamelotKey.tip(a, b));
     }
 
     @Test
@@ -82,7 +90,7 @@ public class CamelotKeyTest {
         Track a = new Track("u1", "First", "Artist", 120, "9B", 50);
         Track b = new Track("u2", "Second", "Artist", 120, "8A", 50);
         assertEquals(30, CamelotKey.score(a, b));
-        assertEquals(diagnolTip, CamelotKey.tip(a, b));
+        assertEquals(diagonalTip, CamelotKey.tip(a, b));
     }
 
     @Test
@@ -90,7 +98,7 @@ public class CamelotKeyTest {
         Track a = new Track("u1", "First", "Artist", 120, "12A", 50);
         Track b = new Track("u2", "Second", "Artist", 120, "1B", 50);
         assertEquals(30, CamelotKey.score(a, b));
-        assertEquals(diagnolTip, CamelotKey.tip(a, b));
+        assertEquals(diagonalTip, CamelotKey.tip(a, b));
     }
 
     @Test
@@ -98,7 +106,7 @@ public class CamelotKeyTest {
         Track a = new Track("u1", "First", "Artist", 120, "1B", 50);
         Track b = new Track("u2", "Second", "Artist", 120, "12A", 50);
         assertEquals(30, CamelotKey.score(a, b));
-        assertEquals(diagnolTip, CamelotKey.tip(a, b));
+        assertEquals(diagonalTip, CamelotKey.tip(a, b));
     }
 
     @Test

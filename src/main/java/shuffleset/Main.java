@@ -5,6 +5,17 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ *   This program is the Main class that contains the main method to run the
+ *   entire program itself. It asks the user for the filename and then parses
+ *   that respective file to optimize the setlist and uses output writer to
+ *   display the new setlist and a little summary as well. It also shows
+ *   a quick comparison of the original total transition scores versus the
+ *   optimized transition scores.
+ *   @author Arpit Ahuja, CS180
+ *   @version November 29, 2026
+ **/
+
 public class Main {
     public static void main(String[] args) {
         try {
@@ -25,10 +36,10 @@ public class Main {
             System.out.println("Set list written to " + outputPath);
             System.out.println("Score: " + originalTotal + " -> " + SetOrderMaker.total(orderedTracks));
             scanner.close();
-        } catch (IOException e) {
+        } catch (IOException e) { // handles any problems with reading or writing a file
             System.err.println("Error: file problem - " + e.getMessage());
             System.exit(1);
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) { // handles any problems with file contents
             System.err.println("Error: " + e.getMessage());
             System.exit(1);
         }

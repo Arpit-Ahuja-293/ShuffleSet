@@ -5,6 +5,17 @@ import java.io.IOException;
 import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ *   JUnit tests for the TrackParser class that check CSV
+ *   parsing using the sample files in data/samples, including skipped
+ *   invalid and duplicate rows, quoted commas, accented names, and
+ *   missing columns or files.
+ *   skipped invalid and duplicate rows, quoted commas,
+ *   accented names and missing columns and/or files.
+ *   @author Arpit Ahuja, CS180
+ *   @version November 29, 2026
+ **/
+
 public class TrackParserTest {
     private static final String directory = "data/samples/";
 

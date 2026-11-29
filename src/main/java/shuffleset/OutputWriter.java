@@ -8,6 +8,23 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ *   This program is an OutputWriter class that takes in an already ordered set list
+ *   and writes it out as a txt output file. SetOrderMaker handles the set optimizing
+ *   that this class helps display. The write method creates the output folder if it
+ *   does not exist yet and opens the file using try-with-resources so that it automatically
+ *   closes. It then writes out the header and track table, transitions, summary,
+ *   weak spots, and fade plan in that respective order. There are also a couple helper methods
+ *   used in this class such as writeSetStats, mostCommon, formatTime, and fit. The first method
+ *   passes over the tracks and prints the most used key, artist, average BPM, energy, and set
+ *   length. mostCommon helps find the most frequent keys and artists. formatTime is just for
+ *   convenience and turns milliseconds into h:mm:ss when the set is over an hour long.
+ *   Fit helps keep the output txt clean by ensuring long names are cut to fit their column
+ *   so that the table can stay lined up.
+ *   @author Arpit Ahuja, CS180
+ *   @version November 29, 2026
+ **/
+
 public class OutputWriter {
     public static void write(ArrayList<Track> tracks, String inputPath, String outputPath, int originalTotal) throws IOException {
         File parent = new File(outputPath).getParentFile();
@@ -70,7 +87,6 @@ public class OutputWriter {
                 for (int i = 0; i < transitions; ++i) {
                     Track a = tracks.get(i);
                     Track b = tracks.get(i + 1);
-                    //int score = TransitionScore.score(a, b);
                     out.println((i + 1) + " -> " + (i + 2) + ": "  + FadeInstructions.fadeToString(a, b));
                 }
             }
@@ -117,7 +133,8 @@ public class OutputWriter {
         }
     }
 
-    // ties go to whichever came first in the set
+    // ties go to whichever came first in the set which is why I used a linked hashmap instead of an arraylist
+    // since I can easily access the key of the artist and its respective count.
     private static String mostCommon(LinkedHashMap<String, Integer> counts) {
         String best = null;
         int bestCount = 0;

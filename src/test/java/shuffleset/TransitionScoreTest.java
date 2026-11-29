@@ -5,6 +5,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ *   JUnit tests for the TransitionScore class that check the
+ *   BPM, energy and combined scores.
+ *   @author Arpit Ahuja, CS180
+ *   @version November 29, 2026
+ **/
+
 public class TransitionScoreTest {
 
     @Test

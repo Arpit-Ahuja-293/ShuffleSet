@@ -1,5 +1,17 @@
 package shuffleset;
 
+/**
+ *   This program is a Track class that has private final fields for a
+ *   specific tracks uri, name, artist, bpm, camelot, energy and duration.
+ *   It has one constructor that doesn't take into account duration and
+ *   an overloaded one that does. This is done so because some csv's or rows
+ *   within csv's do not contain the duration, and this should not cause the
+ *   program to fail. There are getters for all these fields and a toString
+ *   that quickly summarizes the information about a track.
+ *   @author Arpit Ahuja, CS180
+ *   @version November 29, 2026
+ **/
+
 public class Track {
     private final String uri;
     private final String name;
@@ -25,7 +37,7 @@ public class Track {
 
     public int getCamelotNumber() {
         String num = camelot.substring(0, camelot.length() - 1);
-        return Integer.parseInt(String.valueOf(num));
+        return Integer.parseInt(num);
     }
 
     public char getCamelotLetter() {

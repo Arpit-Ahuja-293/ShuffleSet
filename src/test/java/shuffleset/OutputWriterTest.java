@@ -9,6 +9,13 @@ import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Files;
 import java.util.List;
 
+/**
+ *   JUnit tests for the OutputWriter class that check each
+ *   section of the set list txt file.
+ *   @author Arpit Ahuja, CS180
+ *   @version November 29, 2026
+ **/
+
 public class OutputWriterTest {
     @TempDir
     Path tempDirectory;

@@ -3,6 +3,13 @@ package shuffleset;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ *   JUnit tests for the FadeInstructions class that check bar
+ *   lengths, EQ tips, effect tips and the combined fade line.
+ *   @author Arpit Ahuja, CS180
+ *   @version November 29, 2026
+ **/
+
 public class FadeInstructionsTest {
 
     @Test
